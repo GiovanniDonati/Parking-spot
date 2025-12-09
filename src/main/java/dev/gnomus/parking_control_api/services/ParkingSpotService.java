@@ -1,6 +1,7 @@
 package dev.gnomus.parking_control_api.services;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,11 @@ public class ParkingSpotService {
         return parkingSpotRepository.findAll();
     }
 
+    public ParkingSpotModel findSpotById(UUID id){
+        return parkingSpotRepository.findById(id)
+        .orElse(null);
+    }
+
     @Transactional
     public ParkingSpotModel save(ParkingSpotModel parkingSpotModel) {
         return parkingSpotRepository.save(parkingSpotModel);
@@ -33,7 +39,7 @@ public class ParkingSpotService {
     public boolean existsByParkingSpotNumber(String parkingSpotNumber) {
         return parkingSpotRepository.existsByParkingSpotNumber(parkingSpotNumber);
     }
-    
+
     public boolean existsByApartmentAndBlock(String apartment, String block) {
         return parkingSpotRepository.existsByApartmentAndBlock(apartment, block);
     }
