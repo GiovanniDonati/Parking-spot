@@ -1,5 +1,7 @@
 package dev.gnomus.parking_control_api.services;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import dev.gnomus.parking_control_api.models.ParkingSpotModel;
@@ -13,6 +15,10 @@ public class ParkingSpotService {
 
     public ParkingSpotService(ParkingSpotRepository parkingSpotRepository) {
         this.parkingSpotRepository = parkingSpotRepository;
+    }
+
+    public List<ParkingSpotModel> findAll() {
+        return parkingSpotRepository.findAll();
     }
 
     @Transactional
