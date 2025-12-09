@@ -1,6 +1,7 @@
 package dev.gnomus.parking_control_api.services;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -22,9 +23,8 @@ public class ParkingSpotService {
         return parkingSpotRepository.findAll();
     }
 
-    public ParkingSpotModel findSpotById(UUID id){
-        return parkingSpotRepository.findById(id)
-        .orElse(null);
+    public Optional<ParkingSpotModel> findSpotById(UUID id){
+        return parkingSpotRepository.findById(id);
     }
 
     @Transactional

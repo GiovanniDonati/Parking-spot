@@ -2,6 +2,7 @@ package dev.gnomus.parking_control_api.controllers;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.BeanUtils;
@@ -39,10 +40,17 @@ public class ParkingSpotController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ParkingSpotModel> getParkingSpot(@PathVariable UUID id) {
+    public ResponseEntity<Object> getParkingSpot(@PathVariable(value = "id") UUID id) {
+        Optional<ParkingSpotModel> parkingSpotModelOptional = parkingSpotService.findSpotById(id);
+        if(!parkingSpotModelOptional.isPresent()) {
+            return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body("Parking Spot not found.");
+        }
+        
         return ResponseEntity
             .status(HttpStatus.OK)
-            .body(parkingSpotService.findSpotById(id));
+            .body(parkingSpotModelOptional.get());
     }
 
     @PostMapping
